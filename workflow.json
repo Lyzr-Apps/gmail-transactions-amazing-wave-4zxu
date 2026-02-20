@@ -1,0 +1,83 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Transaction Manager",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "email_scanner_agent",
+        "type": "Agent",
+        "label": "Email Scanner Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "transaction_logger_agent",
+        "type": "Agent",
+        "label": "Transaction Logger Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Agent",
+        "label": "Scheduled: Daily at 9:00 AM EST",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Results Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "email_scanner_agent" },
+      { "source": "manager_agent", "target": "transaction_logger_agent" },
+      { "source": "manager_agent", "target": "output_node" },
+      { "source": "scheduler_node", "target": "manager_agent" }
+    ]
+  },
+  "agents": {
+    "transaction_manager": {
+      "agent_id": "6998cd84dfb56bc22e407ef8",
+      "name": "Transaction Manager",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "managed_agents": ["6998cd5fdfb56bc22e407ef4", "6998cd72344803d1bba89567"]
+    },
+    "email_scanner_agent": {
+      "agent_id": "6998cd5fdfb56bc22e407ef4",
+      "name": "Email Scanner Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID"]
+    },
+    "transaction_logger_agent": {
+      "agent_id": "6998cd72344803d1bba89567",
+      "name": "Transaction Logger Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": []
+    }
+  },
+  "schedule": {
+    "schedule_id": "6998cd89399dfadeac37d5c1",
+    "agent_id": "6998cd84dfb56bc22e407ef8",
+    "cron_expression": "0 9 * * *",
+    "timezone": "America/New_York",
+    "message": "Scan my emails for new transactions and log them",
+    "next_run_time": "2026-02-21T09:00:00-05:00"
+  }
+}

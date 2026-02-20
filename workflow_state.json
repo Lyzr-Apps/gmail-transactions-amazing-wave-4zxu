@@ -1,0 +1,50 @@
+{
+  "app_name": "TransactTrack",
+  "pattern": "manager-subagent",
+  "agents": {
+    "transaction_manager": {
+      "agent_id": "6998cd84dfb56bc22e407ef8",
+      "name": "Transaction Manager",
+      "type": "manager",
+      "is_primary": true
+    },
+    "email_scanner_agent": {
+      "agent_id": "6998cd5fdfb56bc22e407ef4",
+      "name": "Email Scanner Agent",
+      "type": "sub-agent",
+      "is_primary": false
+    },
+    "transaction_logger_agent": {
+      "agent_id": "6998cd72344803d1bba89567",
+      "name": "Transaction Logger Agent",
+      "type": "sub-agent",
+      "is_primary": false
+    }
+  },
+  "agent_ids": [
+    "6998cd84dfb56bc22e407ef8",
+    "6998cd5fdfb56bc22e407ef4",
+    "6998cd72344803d1bba89567"
+  ],
+  "primary_agent_id": "6998cd84dfb56bc22e407ef8",
+  "schedules": {
+    "daily_scan": {
+      "schedule_id": "6998cd89399dfadeac37d5c1",
+      "agent_id": "6998cd84dfb56bc22e407ef8",
+      "cron_expression": "0 9 * * *",
+      "timezone": "America/New_York",
+      "message": "Scan my emails for new transactions and log them",
+      "is_active": true,
+      "next_run_time": "2026-02-21T09:00:00-05:00"
+    }
+  },
+  "schedule_ids": ["6998cd89399dfadeac37d5c1"],
+  "tools": {
+    "gmail": {
+      "agent_id": "6998cd5fdfb56bc22e407ef4",
+      "tool_source": "composio",
+      "actions": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID"],
+      "requires_auth": true
+    }
+  }
+}

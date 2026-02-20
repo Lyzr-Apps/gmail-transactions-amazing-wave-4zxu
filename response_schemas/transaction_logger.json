@@ -1,0 +1,69 @@
+{
+  "agent_name": "Transaction Logger Agent",
+  "agent_id": "6998cd72344803d1bba89567",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "transactions_logged": "number",
+    "transactions": [
+      {
+        "paid_to": "string",
+        "amount": "string",
+        "date": "string",
+        "category": "string",
+        "payment_method": "string",
+        "source_email_subject": "string"
+      }
+    ],
+    "monthly_sheet": "string",
+    "summary": "string"
+  },
+  "sample_response": {
+    "transactions_logged": 5,
+    "transactions": [
+      {
+        "paid_to": "Amazon.com",
+        "amount": "$29.99",
+        "date": "2026-02-20",
+        "category": "Shopping",
+        "payment_method": "Credit Card (Visa ending 4242)",
+        "source_email_subject": "Your Amazon.com order has shipped"
+      },
+      {
+        "paid_to": "Netflix",
+        "amount": "$15.49",
+        "date": "2026-02-19",
+        "category": "Subscriptions",
+        "payment_method": "Credit Card (Visa ending 4242)",
+        "source_email_subject": "Payment Receipt - Netflix"
+      },
+      {
+        "paid_to": "Uber",
+        "amount": "$34.50",
+        "date": "2026-02-18",
+        "category": "Transportation",
+        "payment_method": "Credit Card (Mastercard ending 8888)",
+        "source_email_subject": "Uber Receipt for your trip"
+      },
+      {
+        "paid_to": "Spotify",
+        "amount": "$9.99",
+        "date": "2026-02-17",
+        "category": "Subscriptions",
+        "payment_method": "PayPal",
+        "source_email_subject": "Your Spotify Premium receipt"
+      },
+      {
+        "paid_to": "Con Edison",
+        "amount": "$127.43",
+        "date": "2026-02-15",
+        "category": "Utilities",
+        "payment_method": "Bank Account (checking ending 5555)",
+        "source_email_subject": "Electric Bill - February 2026"
+      }
+    ],
+    "monthly_sheet": "February 2026",
+    "summary": "Successfully extracted and logged 5 transactions totaling $217.40. Categories: Shopping (1), Subscriptions (2), Transportation (1), Utilities (1). All entries formatted for February 2026 sheet."
+  }
+}

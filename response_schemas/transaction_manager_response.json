@@ -1,0 +1,44 @@
+{
+  "agent_name": "Transaction Manager",
+  "agent_id": "6998cd84dfb56bc22e407ef8",
+  "description": "Coordinates the email scanning and transaction logging workflow; routes fetched emails to the logger agent and aggregates results for display",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scan_status": "string",
+    "emails_scanned": "number",
+    "transactions_found": "number",
+    "transactions": [
+      {
+        "paid_to": "string",
+        "amount": "string",
+        "date": "string",
+        "category": "string",
+        "payment_method": "string",
+        "source_email_subject": "string"
+      }
+    ],
+    "monthly_sheet": "string",
+    "last_scan_time": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "scan_status": "sample string",
+    "emails_scanned": 0,
+    "transactions_found": 0,
+    "transactions": [
+      {
+        "paid_to": "sample string",
+        "amount": "sample string",
+        "date": "sample string",
+        "category": "sample string",
+        "payment_method": "sample string",
+        "source_email_subject": "sample string"
+      }
+    ],
+    "monthly_sheet": "sample string",
+    "last_scan_time": "sample string",
+    "summary": "sample string"
+  }
+}

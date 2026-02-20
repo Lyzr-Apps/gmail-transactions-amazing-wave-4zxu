@@ -1,0 +1,75 @@
+{
+  "agent_name": "Transaction Manager",
+  "agent_id": "6998cd84dfb56bc22e407ef8",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "scan_status": "string",
+    "emails_scanned": "number",
+    "transactions_found": "number",
+    "transactions": [
+      {
+        "paid_to": "string",
+        "amount": "string",
+        "date": "string",
+        "category": "string",
+        "payment_method": "string",
+        "source_email_subject": "string"
+      }
+    ],
+    "monthly_sheet": "string",
+    "last_scan_time": "string",
+    "summary": "string"
+  },
+  "sample_response": {
+    "scan_status": "completed",
+    "emails_scanned": 47,
+    "transactions_found": 5,
+    "transactions": [
+      {
+        "paid_to": "Amazon.com",
+        "amount": "$29.99",
+        "date": "2026-02-20",
+        "category": "Shopping",
+        "payment_method": "Credit Card (Visa ending 4242)",
+        "source_email_subject": "Your Amazon.com order has shipped"
+      },
+      {
+        "paid_to": "Netflix",
+        "amount": "$15.49",
+        "date": "2026-02-19",
+        "category": "Subscriptions",
+        "payment_method": "Credit Card (Visa ending 4242)",
+        "source_email_subject": "Payment Receipt - Netflix"
+      },
+      {
+        "paid_to": "Uber",
+        "amount": "$34.50",
+        "date": "2026-02-18",
+        "category": "Transportation",
+        "payment_method": "Credit Card (Mastercard ending 8888)",
+        "source_email_subject": "Uber Receipt for your trip"
+      },
+      {
+        "paid_to": "Spotify",
+        "amount": "$9.99",
+        "date": "2026-02-17",
+        "category": "Subscriptions",
+        "payment_method": "PayPal",
+        "source_email_subject": "Your Spotify Premium receipt"
+      },
+      {
+        "paid_to": "Con Edison",
+        "amount": "$127.43",
+        "date": "2026-02-15",
+        "category": "Utilities",
+        "payment_method": "Bank Account (checking ending 5555)",
+        "source_email_subject": "Electric Bill - February 2026"
+      }
+    ],
+    "monthly_sheet": "February 2026",
+    "last_scan_time": "2026-02-20T09:00:00-05:00",
+    "summary": "Scan completed successfully. Analyzed 47 emails, identified 5 transaction emails. Extracted and logged 5 transactions totaling $217.40 to the February 2026 sheet. Categories: Shopping (1), Subscriptions (2), Transportation (1), Utilities (1)."
+  }
+}

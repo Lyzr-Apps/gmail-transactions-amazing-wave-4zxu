@@ -1,0 +1,69 @@
+{
+  "agent_name": "Email Scanner Agent",
+  "agent_id": "6998cd5fdfb56bc22e407ef4",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "emails_scanned": "number",
+    "transactions_found": "number",
+    "transaction_emails": [
+      {
+        "email_id": "string",
+        "subject": "string",
+        "sender": "string",
+        "date": "string",
+        "body_snippet": "string",
+        "confidence": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "sample_response": {
+    "emails_scanned": 47,
+    "transactions_found": 5,
+    "transaction_emails": [
+      {
+        "email_id": "18d7a2b3c4e5f6g7",
+        "subject": "Your Amazon.com order has shipped",
+        "sender": "auto-confirm@amazon.com",
+        "date": "2026-02-20",
+        "body_snippet": "Your order #112-3456789-0123456 for Wireless Mouse ($29.99) has shipped and will arrive by Feb 22.",
+        "confidence": "high"
+      },
+      {
+        "email_id": "18d7a2b3c4e5f6g8",
+        "subject": "Payment Receipt - Netflix",
+        "sender": "info@account.netflix.com",
+        "date": "2026-02-19",
+        "body_snippet": "Your monthly payment of $15.49 for Netflix Premium has been processed. Payment method: Visa ending in 4242.",
+        "confidence": "high"
+      },
+      {
+        "email_id": "18d7a2b3c4e5f6g9",
+        "subject": "Uber Receipt for your trip",
+        "sender": "noreply@uber.com",
+        "date": "2026-02-18",
+        "body_snippet": "Thanks for riding with Uber. Your trip from Downtown to Airport cost $34.50. Paid with Mastercard ending in 8888.",
+        "confidence": "high"
+      },
+      {
+        "email_id": "18d7a2b3c4e5f700",
+        "subject": "Your Spotify Premium receipt",
+        "sender": "no-reply@spotify.com",
+        "date": "2026-02-17",
+        "body_snippet": "Your Spotify Premium subscription ($9.99/month) was renewed. Charged to PayPal account.",
+        "confidence": "high"
+      },
+      {
+        "email_id": "18d7a2b3c4e5f701",
+        "subject": "Electric Bill - February 2026",
+        "sender": "billing@conedison.com",
+        "date": "2026-02-15",
+        "body_snippet": "Your February 2026 electric bill is $127.43. Auto-payment scheduled for Feb 20 from checking account ending in 5555.",
+        "confidence": "high"
+      }
+    ],
+    "summary": "Scanned 47 emails from the last 24 hours. Found 5 transaction-related emails: 1 Amazon order, 1 Netflix subscription, 1 Uber ride, 1 Spotify subscription, and 1 utility bill."
+  }
+}
